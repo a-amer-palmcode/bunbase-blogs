@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  :root {
+    --brand: oklch(52% 0.19 260);
+    --brand-2: oklch(62% 0.15 248);
+    --surface: oklch(98% 0.004 250);
+    --surface-2: oklch(95% 0.006 252);
+    --surface-3: oklch(91% 0.01 252);
+    --foreground: oklch(25% 0.02 258);
+    --foreground-muted: oklch(46% 0.015 258);
+    --border-subtle: oklch(84% 0.01 252);
+  }
+
+  .dark {
+    --brand: oklch(60% 0.22 265);
+    --brand-2: oklch(68% 0.17 250);
+    --surface: oklch(15% 0.02 265);
+    --surface-2: oklch(20% 0.02 265);
+    --surface-3: oklch(25% 0.02 265);
+    --foreground: oklch(97% 0.01 255);
+    --foreground-muted: oklch(79% 0.01 255);
+    --border-subtle: oklch(34% 0.01 258);
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-surface text-foreground transition-colors;
+  }
+
+  *:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--brand), white 15%);
+    outline-offset: 2px;
+  }
+}
